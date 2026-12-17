@@ -1,0 +1,79 @@
+{
+  "fixture_kind": "synthetic",
+  "asset_role": "home_server",
+  "facts": [
+    {
+      "path": "hardware.role",
+      "status": "observed",
+      "evidence_class": "declared",
+      "value": "home_server",
+      "source": {
+        "interface": "nixward.owner-profile",
+        "version": "synthetic-0.1",
+        "method": "Owner selects persistent home-server role."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "limitations": [
+        "Role does not imply redundant power, storage, or backup."
+      ]
+    },
+    {
+      "path": "cpu.model",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": "AMD Ryzen 9 7950X",
+      "source": {
+        "interface": "linux.procfs.cpuinfo",
+        "version": "synthetic-0.1",
+        "method": "Parse model name from /proc/cpuinfo."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "memory.total-bytes",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": 137438953472,
+      "unit": "bytes",
+      "source": {
+        "interface": "linux.procfs.meminfo",
+        "version": "synthetic-0.1",
+        "method": "Parse MemTotal from /proc/meminfo."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "memory.ecc-operational-status",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "EDAC and BMC evidence have not been collected; an ECC-capable DIMM declaration is not proof of operational ECC."
+    },
+    {
+      "path": "management.redfish-service",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "No Redfish-capable BMC was detected in this synthetic inventory."
+    },
+    {
+      "path": "storage.nvme-health-log",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "NVMe health log was not queried; no drive-health conclusion may be inferred."
+    },
+    {
+      "path": "backup.restore-test",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "Backup exists as a declared plan only; restore has not been demonstrated."
+    },
+    {
+      "path": "power.ups-shutdown-test",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "UPS signaling and clean-shutdown behavior have not been tested."
+    }
+  ]
+}

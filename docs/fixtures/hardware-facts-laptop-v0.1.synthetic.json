@@ -1,0 +1,86 @@
+{
+  "fixture_kind": "synthetic",
+  "asset_role": "laptop",
+  "facts": [
+    {
+      "path": "hardware.role",
+      "status": "observed",
+      "evidence_class": "declared",
+      "value": "laptop",
+      "source": {
+        "interface": "nixward.owner-profile",
+        "version": "synthetic-0.1",
+        "method": "Owner selects mobile deployment role."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "limitations": [
+        "Role is intended use, not hardware identity."
+      ]
+    },
+    {
+      "path": "cpu.model",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": "Intel Core i9-8950HK",
+      "source": {
+        "interface": "linux.procfs.cpuinfo",
+        "version": "synthetic-0.1",
+        "method": "Parse model name from /proc/cpuinfo."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "memory.total-bytes",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": 34359738368,
+      "unit": "bytes",
+      "source": {
+        "interface": "linux.procfs.meminfo",
+        "version": "synthetic-0.1",
+        "method": "Parse MemTotal from /proc/meminfo."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "gpu.model",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": "NVIDIA GeForce RTX 2070 Mobile",
+      "source": {
+        "interface": "linux.pci",
+        "version": "synthetic-0.1",
+        "method": "Read PCI vendor/device identity."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "battery.health",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "Battery health collector was not installed; no capacity/health claim is made."
+    },
+    {
+      "path": "storage.nvme-health",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "NVMe SMART/health log was not queried."
+    },
+    {
+      "path": "firmware.secure-boot-state",
+      "status": "permission_denied",
+      "reason_code": "permission-denied",
+      "reason": "UEFI variable access was denied; Secure Boot state remains unknown."
+    },
+    {
+      "path": "power.suspend-resume-test",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "Suspend/resume qualification was not performed."
+    }
+  ]
+}

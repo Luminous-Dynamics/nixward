@@ -253,4 +253,7 @@ This compiles the exact source module with its direct dependencies, runs its emb
 
 ### Hardware facts for MSP observation
 
-Nixward also provides a typed hardware-fact sub-profile inside the existing MSP read-only observation envelope. Facts distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid probe outcomes. No second observation envelope or mutation authority is introduced. The standalone Rust conformance harness loads the synthetic workstation fixture and reseals its example evidence digests before validation.
+Nixward now provides executable Rust hardware-fact types plus a schema/fixture conformance check for laptop, workstation, home-server and gateway roles. The profiles distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid outcomes. They extend the existing MSP read-only observation envelope rather than define a parallel authority. Facts distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid probe outcomes. No second observation envelope or mutation authority is introduced. The standalone Rust conformance harness loads the synthetic workstation fixture and reseals its example evidence digests before validation.
+
+
+Run the JSON Schema fixture gate with `python tests/validate_home_profiles.py` (requires the `jsonschema` package).

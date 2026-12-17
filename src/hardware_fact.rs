@@ -517,7 +517,7 @@ pub enum HardwareFactError {
     #[error("stale fact requires StaleEvidence reason code")] MissingStaleReasonCode,
     #[error("fact is not beyond its freshness boundary")] NotYetStale,
     #[error("known fact has expired but is not marked stale")] ExpiredFactNotMarkedStale,
-    #[error("invalid lower-case SHA-256 evidence digest")] InvalidDigest,
+    #[error("invalid lower-case hexadecimal evidence digest")] InvalidDigest,
     #[error("fixture kind must be synthetic or test")] InvalidFixtureKind,
     #[error("hardware fact fixture must contain facts")] EmptyFixture,
     #[error("duplicate hardware fact path")] DuplicateFactPath(String),
@@ -582,6 +582,33 @@ mod tests {
             "2026-12-17T12:00:00Z").unwrap();
         assert_eq!(f.status, HardwareFactStatus::Invalid); assert_eq!(f.value, None);
     }
+    #[test] fn measured_fact_with_instrument_metadata_validates() {
+        let mut f = fact();
+        f.evidence_class = Some(HardwareEvidenceClass::Measured);
+        f.unit = Some("W".into());
+        f.measurement = Some(HardwareMeasurement {
+            instrument_id: "power-meter-01".into(),
+            calibration_reference: Some("CAL-2026-001".into()),
+            method: "Measure DC input for sixty seconds at steady workload.".into(),
+            ambient_temperature_c: Some(22.5),
+            duration_seconds: Some(60),
+            uncertainty: "plus/minus 0.2 W".into(),
+        });
+        f.seal().unwrap().validate().unwrap();
+    }
+
+    #[test] fn attested_fact_with_trust_reference_validates() {
+        let mut f = fact();
+        f.evidence_class = Some(HardwareEvidenceClass::Attested);
+        f.limitations.push("Attestation covers firmware state only; it does not prove physical component identity.".into());
+        f.attestation = Some(HardwareAttestationReference {
+            issuer_id: "urn:test:issuer".into(),
+            trust_policy_id: "urn:test:policy:secure-boot-v1".into(),
+            signature_digest: "b".repeat(64),
+        });
+        f.seal().unwrap().validate().unwrap();
+    }
+
     #[test] fn measured_class_requires_instrument_receipt() {
         let mut f = fact(); f.evidence_class = Some(HardwareEvidenceClass::Measured);
         assert_eq!(f.seal(), Err(HardwareFactError::MissingMeasurement));
