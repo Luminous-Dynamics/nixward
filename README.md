@@ -250,3 +250,7 @@ cargo test --manifest-path tests/home-network-profile-standalone/Cargo.toml
 ```
 
 This compiles the exact source module with its direct dependencies, runs its embedded 22 policy tests, and deserializes/validates the checked-in synthetic fixture. It does not claim to build the full Nixward/Symthaea workspace.
+
+### Hardware facts for MSP observation
+
+Nixward also provides a typed hardware-fact sub-profile inside the existing MSP read-only observation envelope. Facts distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid probe outcomes. No second observation envelope or mutation authority is introduced. The standalone Rust conformance harness loads the synthetic workstation fixture and reseals its example evidence digests before validation.

@@ -28,3 +28,31 @@ mod fixture_tests {
         assert_eq!(first.len(), 64, "BLAKE3 digest must be 32-byte lowercase hex");
     }
 }
+
+#[path = "../../../src/hardware_fact.rs"]
+pub mod hardware_fact;
+
+#[cfg(test)]
+mod hardware_fixture_tests {
+    use super::hardware_fact::{HardwareFactStatus, HardwareFactsFixture};
+
+    #[test]
+    fn synthetic_hardware_fixture_preserves_unknown_and_failure_states() {
+        let mut fixture: HardwareFactsFixture = serde_json::from_str(include_str!(
+            "../../../docs/fixtures/hardware-facts-workstation-v0.1.synthetic.json"
+        )).expect("hardware fact fixture must deserialize");
+
+        // Synthetic fixture digests are format placeholders. Reseal known
+        // test values with the Rust profile algorithm; absent facts remain
+        // explicit and must have no fabricated value.
+        for fact in fixture.facts.iter_mut() {
+            if matches!(fact.status, HardwareFactStatus::Observed | HardwareFactStatus::Derived | HardwareFactStatus::Stale) {
+                *fact = fact.clone().seal().expect("known synthetic fact must be sealable");
+            }
+        }
+        fixture.validate().expect("resealed fixture must satisfy the typed contract");
+        assert!(fixture.facts.iter().any(|f| f.status == HardwareFactStatus::Unknown));
+        assert!(fixture.facts.iter().any(|f| f.status == HardwareFactStatus::Unavailable));
+        assert!(fixture.facts.iter().any(|f| f.status == HardwareFactStatus::PermissionDenied));
+    }
+}

@@ -49,6 +49,9 @@ pub mod sovereign_flake;
 /// Typed storage intent and authoritative Disko plan generation.
 pub mod storage_intent;
 
+/// Evidence-qualified hardware facts carried by the MSP read-only observation contract.
+pub mod hardware_fact;
+
 /// Evaluator-diversity evidence and the SNS-1 generated-Nix contract.
 pub mod evaluator_witness;
 

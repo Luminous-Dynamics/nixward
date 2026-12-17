@@ -1,6 +1,6 @@
 # Nixward Hardware Fact Profile for MSP Observation v0.1
 
-**Status:** design contract and synthetic example; no new hardware probe, qualification decision or host mutation is implemented by this document.
+**Status:** typed Rust fact layer, design contract and synthetic example; no new live hardware probe, qualification decision or host mutation is implemented.
 
 ## 1. Problem statement
 
@@ -53,7 +53,7 @@ Suggested evidence classes:
 | `measured` | Calibrated power meter, thermocouple, dimensional gauge, acoustic meter | A physical measurement under a declared procedure | General performance outside that setup or uncertainty |
 | `attested` | Verified TPM/firmware/secure-boot evidence, signed vendor/issuer artifact | A cryptographically checked statement under a named trust policy | That every other fact about the machine is true |
 
-Every artifact digest covers exact source bytes or a separately versioned canonical evidence representation. A digest alone is not an authenticated identity or proof of physical truth. Raw evidence may contain serials, MACs, usernames or topology; default exports should use an opaque asset alias and redact those fields unless a scoped authorized workflow needs them.
+Every artifact digest covers exact source bytes or a separately versioned canonical evidence representation. The Rust implementation uses a domain-separated BLAKE3 digest over a fixed serde serialization payload; it is not RFC 8785 or a cross-language signature format. A digest alone is not an authenticated identity or proof of physical truth. Raw evidence may contain serials, MACs, usernames or topology; default exports should use an opaque asset alias and redact those fields unless a scoped authorized workflow needs them.
 
 ## 4. Standards and interfaces: reuse before inventing
 
