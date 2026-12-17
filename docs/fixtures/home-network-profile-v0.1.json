@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "profile_id": "lsc-home-reference-v0.1",
+  "ipv6_mode": "enforced",
+  "router_management_zone": "management",
+  "router_management_ports": [
+    {
+      "first": 22,
+      "last": 22
+    },
+    {
+      "first": 443,
+      "last": 443
+    }
+  ],
+  "resolver_zone": "servers",
+  "router_input_default": "deny",
+  "inter_zone_forward_default": "deny",
+  "wan_ingress_default": "deny",
+  "payload_capture": false,
+  "reasoning_authority": "none",
+  "zones": {
+    "management": {
+      "kind": "management",
+      "vlan_id": 10,
+      "ipv4_cidr": "10.23.10.0/24",
+      "ipv6_cidr": "fd23:23:23:10::/64",
+      "ssid": null,
+      "isolated": false
+    },
+    "trusted": {
+      "kind": "trusted",
+      "vlan_id": 20,
+      "ipv4_cidr": "10.23.20.0/24",
+      "ipv6_cidr": "fd23:23:23:20::/64",
+      "ssid": "Luminous-Trusted",
+      "isolated": false
+    },
+    "workstations": {
+      "kind": "workstations",
+      "vlan_id": 30,
+      "ipv4_cidr": "10.23.30.0/24",
+      "ipv6_cidr": "fd23:23:23:30::/64",
+      "ssid": null,
+      "isolated": false
+    },
+    "servers": {
+      "kind": "servers",
+      "vlan_id": 40,
+      "ipv4_cidr": "10.23.40.0/24",
+      "ipv6_cidr": "fd23:23:23:40::/64",
+      "ssid": null,
+      "isolated": false
+    },
+    "iot": {
+      "kind": "iot",
+      "vlan_id": 50,
+      "ipv4_cidr": "10.23.50.0/24",
+      "ipv6_cidr": "fd23:23:23:50::/64",
+      "ssid": "Luminous-IoT",
+      "isolated": true
+    },
+    "guest": {
+      "kind": "guest",
+      "vlan_id": 60,
+      "ipv4_cidr": "10.23.60.0/24",
+      "ipv6_cidr": "fd23:23:23:60::/64",
+      "ssid": "Luminous-Guest",
+      "isolated": true
+    },
+    "lab": {
+      "kind": "lab",
+      "vlan_id": 70,
+      "ipv4_cidr": "10.23.70.0/24",
+      "ipv6_cidr": "fd23:23:23:70::/64",
+      "ssid": null,
+      "isolated": true
+    },
+    "wan": {
+      "kind": "wan",
+      "vlan_id": null,
+      "ipv4_cidr": null,
+      "ipv6_cidr": null,
+      "ssid": null,
+      "isolated": false
+    }
+  },
+  "flows": {
+    "guest-dns-udp": {
+      "source_zone": "guest",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "Guest clients use the local recursive resolver."
+    },
+    "guest-https": {
+      "source_zone": "guest",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "internet-egress",
+      "purpose": "Guest web access; no guest-to-LAN forwarding."
+    },
+    "guest-http": {
+      "source_zone": "guest",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 80,
+          "last": 80
+        }
+      ],
+      "service": "internet-egress",
+      "purpose": "Guest web access; no guest-to-LAN forwarding."
+    },
+    "guest-quic": {
+      "source_zone": "guest",
+      "destination_zone": "wan",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "internet-egress",
+      "purpose": "Guest QUIC web access."
+    },
+    "guest-ntp": {
+      "source_zone": "guest",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 123,
+          "last": 123
+        }
+      ],
+      "service": "ntp",
+      "purpose": "Guest time synchronization via local NTP."
+    },
+    "iot-dns-udp": {
+      "source_zone": "iot",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "IoT clients use the local recursive resolver."
+    },
+    "iot-ntp": {
+      "source_zone": "iot",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 123,
+          "last": 123
+        }
+      ],
+      "service": "ntp",
+      "purpose": "IoT clients use local NTP."
+    },
+    "iot-home-automation": {
+      "source_zone": "iot",
+      "destination_zone": "servers",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 8123,
+          "last": 8123
+        }
+      ],
+      "service": "home-service",
+      "purpose": "IoT controllers may reach the explicitly designated home automation API."
+    },
+    "iot-update-https": {
+      "source_zone": "iot",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "update",
+      "purpose": "Explicit vendor update egress only; destination allowlisting is a future refinement."
+    },
+    "resolver-dns-upstream": {
+      "source_zone": "servers",
+      "destination_zone": "wan",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns-upstream",
+      "purpose": "Only the designated resolver performs upstream DNS."
+    },
+    "resolver-ntp-upstream": {
+      "source_zone": "servers",
+      "destination_zone": "wan",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 123,
+          "last": 123
+        }
+      ],
+      "service": "ntp-upstream",
+      "purpose": "Only the designated time service performs upstream NTP."
+    },
+    "workstation-https": {
+      "source_zone": "workstations",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "internet-egress",
+      "purpose": "Workstation HTTPS egress."
+    },
+    "workstation-quic": {
+      "source_zone": "workstations",
+      "destination_zone": "wan",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "internet-egress",
+      "purpose": "Workstation QUIC egress."
+    },
+    "management-https": {
+      "source_zone": "management",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 443,
+          "last": 443
+        }
+      ],
+      "service": "update",
+      "purpose": "Management-plane updates via HTTPS."
+    },
+    "guest-dns-tcp": {
+      "source_zone": "guest",
+      "destination_zone": "servers",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "Guest DNS fallback over TCP for large answers and truncation recovery."
+    },
+    "iot-dns-tcp": {
+      "source_zone": "iot",
+      "destination_zone": "servers",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "IoT DNS fallback over TCP for large answers and truncation recovery."
+    },
+    "workstation-dns-udp": {
+      "source_zone": "workstations",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "Workstations use the local recursive resolver."
+    },
+    "workstation-dns-tcp": {
+      "source_zone": "workstations",
+      "destination_zone": "servers",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "service": "dns",
+      "purpose": "Workstation DNS fallback over TCP."
+    },
+    "guest-dns-over-tls": {
+      "source_zone": "guest",
+      "destination_zone": "servers",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 853,
+          "last": 853
+        }
+      ],
+      "service": "dns-over-tls",
+      "purpose": "Guest DNS-over-TLS is routed to the designated local resolver."
+    },
+    "resolver-upstream-dns-over-tls": {
+      "source_zone": "servers",
+      "destination_zone": "wan",
+      "transport": "tcp",
+      "ports": [
+        {
+          "first": 853,
+          "last": 853
+        }
+      ],
+      "service": "dns-upstream-tls",
+      "purpose": "Only the designated resolver uses encrypted upstream DNS."
+    },
+    "guest-dns-over-quic": {
+      "source_zone": "guest",
+      "destination_zone": "servers",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 853,
+          "last": 853
+        }
+      ],
+      "service": "dns-over-quic",
+      "purpose": "Guest DNS-over-QUIC is routed to the designated local resolver."
+    },
+    "resolver-upstream-dns-over-quic": {
+      "source_zone": "servers",
+      "destination_zone": "wan",
+      "transport": "udp",
+      "ports": [
+        {
+          "first": 853,
+          "last": 853
+        }
+      ],
+      "service": "dns-upstream-quic",
+      "purpose": "Only the designated resolver uses an encrypted QUIC upstream."
+    }
+  },
+  "router_security": {
+    "wan_admin_enabled": false,
+    "upnp_enabled": false,
+    "wps_enabled": false,
+    "wifi_security": "wpa3-only",
+    "protected_management_frames": true,
+    "automatic_security_updates": true
+  }
+}

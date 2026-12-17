@@ -1,0 +1,66 @@
+name: Nixward home-network and hardware profile conformance
+
+on:
+  pull_request:
+    paths:
+      - "src/home_network_profile.rs"
+      - "src/hardware_fact.rs"
+      - "src/lib.rs"
+      - "docs/schemas/home-network-profile-v0.1.schema.json"
+      - "docs/schemas/hardware-fact-v0.1.schema.json"
+      - "docs/schemas/hardware-facts-fixture-v0.1.schema.json"
+      - "docs/fixtures/home-network-profile-v0.1.json"
+      - "docs/fixtures/hardware-facts-*.v0.1.synthetic.json"
+      - "tests/home-network-profile-standalone/**"
+      - "tests/validate_home_profiles.py"
+      - ".github/workflows/home-network-profile.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "src/home_network_profile.rs"
+      - "src/hardware_fact.rs"
+      - "src/lib.rs"
+      - "docs/schemas/home-network-profile-v0.1.schema.json"
+      - "docs/schemas/hardware-fact-v0.1.schema.json"
+      - "docs/schemas/hardware-facts-fixture-v0.1.schema.json"
+      - "docs/fixtures/home-network-profile-v0.1.json"
+      - "docs/fixtures/hardware-facts-*.v0.1.synthetic.json"
+      - "tests/home-network-profile-standalone/**"
+      - "tests/validate_home_profiles.py"
+      - ".github/workflows/home-network-profile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nixward-home-profile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standalone-profile:
+    name: Compile and test network and hardware profiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Compile and run Rust profile tests
+        run: cargo test --manifest-path tests/home-network-profile-standalone/Cargo.toml
+
+      - name: Set up Python for JSON Schema checks
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install JSON Schema validator
+        run: python -m pip install "jsonschema>=4.23,<5"
+
+      - name: Validate network and hardware fixtures
+        run: python tests/validate_home_profiles.py

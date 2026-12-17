@@ -1,0 +1,79 @@
+{
+  "fixture_kind": "synthetic",
+  "asset_role": "gateway",
+  "facts": [
+    {
+      "path": "hardware.role",
+      "status": "observed",
+      "evidence_class": "declared",
+      "value": "gateway",
+      "source": {
+        "interface": "nixward.owner-profile",
+        "version": "synthetic-0.1",
+        "method": "Owner selects routed gateway role."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "limitations": [
+        "Role does not establish routing/firewall enforcement."
+      ]
+    },
+    {
+      "path": "network.nic-count",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": 4,
+      "unit": "count",
+      "source": {
+        "interface": "linux.sysfs.net",
+        "version": "synthetic-0.1",
+        "method": "Count enumerated network interfaces excluding loopback."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "network.ipv6-enabled",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": true,
+      "source": {
+        "interface": "linux.sysctl",
+        "version": "synthetic-0.1",
+        "method": "Read net.ipv6.conf.all.disable_ipv6 and routing state; does not prove firewall parity."
+      },
+      "observed_at": "2026-12-17T04:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "network.vlan-offload",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "Driver does not expose VLAN offload state through the selected collector."
+    },
+    {
+      "path": "network.wan-ingress-negative-test",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "WAN-originated negative control has not been executed."
+    },
+    {
+      "path": "network.ipv6-firewall-parity",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "IPv6 firewall rule/read-back evidence has not been collected."
+    },
+    {
+      "path": "network.wifi.protected-management-frames",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "AP PMF capability and enforced state have not been observed."
+    },
+    {
+      "path": "network.wan-admin-disabled",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "Router configuration read-back has not been obtained."
+    }
+  ]
+}

@@ -229,3 +229,31 @@ Measured on 16,384-dim vectors (criterion, release mode):
 ## License
 
 MIT
+
+## Home/site network profile (v0.1)
+
+Nixward includes a typed, validation-only site segmentation profile for Management, Trusted, Workstations, Servers, IoT, Guest, Lab and WAN zones. It validates unique VLANs, non-overlapping IPv4/IPv6 prefixes, default-deny inter-zone policy, router/Wi-Fi security baselines, and explicit resolver/DNS/DoT/DoQ/NTP flows.
+
+This is **policy intent, not an enforcement backend**. It does not render or apply nftables/router configuration, change a host, or prove that a target device enforces the policy. It complements the existing workload-level Network Covenant and cgroup/BPF runtime lab rather than replacing them. DNS-over-HTTPS over TCP/443 is not reliably identifiable through an L3/L4 port-only policy, so no DoH-blocking claim is made.
+
+- [Profile and trust boundaries](docs/HOME_SITE_NETWORK_PROFILE_V0_1.md)
+- [Qualification and adversarial benchmark plan](docs/HOME_NETWORK_QUALIFICATION_BENCHMARK_V0_1.md)
+- [Laptop/workstation/server/gateway role profiles](docs/HOME_COMPUTING_ROLE_PROFILES_V0_1.md)
+- [Synthetic profile fixture](docs/fixtures/home-network-profile-v0.1.json)
+
+### Validate the home-network profile module
+
+The profile has a self-contained Rust conformance harness. From the repository root:
+
+```bash
+cargo test --manifest-path tests/home-network-profile-standalone/Cargo.toml
+```
+
+This compiles the exact source module with its direct dependencies, runs its embedded 22 policy tests, and deserializes/validates the checked-in synthetic fixture. It does not claim to build the full Nixward/Symthaea workspace.
+
+### Hardware facts for MSP observation
+
+Nixward now provides executable Rust hardware-fact types plus a schema/fixture conformance check for laptop, workstation, home-server and gateway roles. The profiles distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid outcomes. They extend the existing MSP read-only observation envelope rather than define a parallel authority. Facts distinguish observed/declared/measured/attested evidence and preserve unknown, unavailable, permission-denied, stale and invalid probe outcomes. No second observation envelope or mutation authority is introduced. The standalone Rust conformance harness loads the synthetic workstation fixture and reseals its example evidence digests before validation.
+
+
+Run the JSON Schema fixture gate with `python tests/validate_home_profiles.py` (requires the `jsonschema` package).

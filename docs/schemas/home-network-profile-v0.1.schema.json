@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luminousdynamics.org/nixward/schemas/home-network-profile-v0.1.json",
+  "title": "Nixward Home/Site Network Policy Profile v0.1",
+  "description": "Typed site-level segmentation intent. Structural validation is defined here; semantic validation is performed by Nixward. The profile is validation-only and does not configure or activate a firewall. DNS-over-HTTPS on TCP/443 cannot be distinguished from other HTTPS by this layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "ipv6_mode",
+    "router_management_zone",
+    "router_management_ports",
+    "resolver_zone",
+    "router_security",
+    "router_input_default",
+    "inter_zone_forward_default",
+    "wan_ingress_default",
+    "payload_capture",
+    "reasoning_authority",
+    "zones",
+    "flows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "ipv6_mode": {
+      "enum": [
+        "enforced",
+        "disabled"
+      ]
+    },
+    "router_management_zone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "resolver_zone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "router_management_ports": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/portRange"
+      }
+    },
+    "router_input_default": {
+      "const": "deny"
+    },
+    "inter_zone_forward_default": {
+      "const": "deny"
+    },
+    "wan_ingress_default": {
+      "const": "deny"
+    },
+    "payload_capture": {
+      "const": false
+    },
+    "reasoning_authority": {
+      "const": "none"
+    },
+    "zones": {
+      "type": "object",
+      "minProperties": 2,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,127}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/zone"
+      }
+    },
+    "flows": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,127}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/flow"
+      }
+    },
+    "router_security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wan_admin_enabled",
+        "upnp_enabled",
+        "wps_enabled",
+        "wifi_security",
+        "protected_management_frames",
+        "automatic_security_updates"
+      ],
+      "properties": {
+        "wan_admin_enabled": {
+          "const": false
+        },
+        "upnp_enabled": {
+          "const": false
+        },
+        "wps_enabled": {
+          "const": false
+        },
+        "wifi_security": {
+          "enum": [
+            "wpa3-only",
+            "wpa2-aes-pmf",
+            "wired-only"
+          ]
+        },
+        "protected_management_frames": {
+          "type": "boolean",
+          "description": "Must be true if any zone declares an SSID."
+        },
+        "automatic_security_updates": {
+          "const": true,
+          "description": "Must be true in the declared profile. This does not prove the router actually receives or installs updates."
+        }
+      },
+      "description": "Required router/Wi-Fi security intent. Nixward validates the safe baseline; target observation is required to prove actual device state."
+    }
+  },
+  "$defs": {
+    "portRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first",
+        "last"
+      ],
+      "properties": {
+        "first": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "vlan_id",
+        "ipv4_cidr",
+        "ipv6_cidr",
+        "ssid",
+        "isolated"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "management",
+            "trusted",
+            "workstations",
+            "servers",
+            "iot",
+            "guest",
+            "lab",
+            "wan"
+          ]
+        },
+        "vlan_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4094
+        },
+        "ipv4_cidr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "ipv6_cidr": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "ssid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "isolated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_zone",
+        "destination_zone",
+        "transport",
+        "ports",
+        "service",
+        "purpose"
+      ],
+      "properties": {
+        "source_zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "destination_zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp",
+            "icmp",
+            "icmpv6"
+          ]
+        },
+        "ports": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/portRange"
+          }
+        },
+        "service": {
+          "enum": [
+            "dns",
+            "ntp",
+            "dns-upstream",
+            "ntp-upstream",
+            "internet-egress",
+            "update",
+            "home-service",
+            "diagnostics",
+            "dns-over-tls",
+            "dns-over-quic",
+            "dns-upstream-tls",
+            "dns-upstream-quic"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    }
+  }
+}
