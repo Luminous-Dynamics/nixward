@@ -240,3 +240,13 @@ This is **policy intent, not an enforcement backend**. It does not render or app
 - [Qualification and adversarial benchmark plan](docs/HOME_NETWORK_QUALIFICATION_BENCHMARK_V0_1.md)
 - [Laptop/workstation/server/gateway role profiles](docs/HOME_COMPUTING_ROLE_PROFILES_V0_1.md)
 - [Synthetic profile fixture](docs/fixtures/home-network-profile-v0.1.json)
+
+### Validate the home-network profile module
+
+The profile has a self-contained Rust conformance harness. From the repository root:
+
+```bash
+cargo test --manifest-path tests/home-network-profile-standalone/Cargo.toml
+```
+
+This compiles the exact source module with its direct dependencies, runs its embedded 22 policy tests, and deserializes/validates the checked-in synthetic fixture. It does not claim to build the full Nixward/Symthaea workspace.

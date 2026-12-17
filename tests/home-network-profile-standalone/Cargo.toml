@@ -1,0 +1,15 @@
+[package]
+name = "nixward-home-network-profile-conformance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Treat this as an isolated conformance harness rather than implicitly joining
+# the larger Nixward/Symthaea workspace when the source snapshot is vendored.
+[workspace]

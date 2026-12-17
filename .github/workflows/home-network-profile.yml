@@ -1,0 +1,43 @@
+name: Nixward home-network profile
+
+on:
+  pull_request:
+    paths:
+      - "src/home_network_profile.rs"
+      - "src/lib.rs"
+      - "docs/fixtures/home-network-profile-v0.1.json"
+      - "tests/home-network-profile-standalone/**"
+      - ".github/workflows/home-network-profile.yml"
+  push:
+    branches: ["**"]
+    paths:
+      - "src/home_network_profile.rs"
+      - "src/lib.rs"
+      - "docs/fixtures/home-network-profile-v0.1.json"
+      - "tests/home-network-profile-standalone/**"
+      - ".github/workflows/home-network-profile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: home-network-profile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standalone-profile:
+    name: Compile and test profile module
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Compile and run profile tests
+        run: cargo test --manifest-path tests/home-network-profile-standalone/Cargo.toml
