@@ -363,6 +363,113 @@
           "attestation"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason_code": {
+            "enum": [
+              "probe-not-run",
+              "not-applicable",
+              "conflicting-sources"
+            ]
+          }
+        },
+        "not": {
+          "required": [
+            "evidence_digest"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unavailable"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason_code": {
+            "enum": [
+              "unsupported-interface",
+              "source-unavailable"
+            ]
+          }
+        },
+        "not": {
+          "required": [
+            "evidence_digest"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "permission_denied"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason_code": {
+            "const": "permission-denied"
+          }
+        },
+        "not": {
+          "required": [
+            "evidence_digest"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "invalid"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason_code": {
+            "enum": [
+              "probe-failed",
+              "parse-error",
+              "conflicting-sources"
+            ]
+          }
+        },
+        "not": {
+          "required": [
+            "evidence_digest"
+          ]
+        }
+      }
     }
   ]
 }

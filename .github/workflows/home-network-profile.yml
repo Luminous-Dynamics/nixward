@@ -17,6 +17,9 @@ on:
       - "src/home_network_profile.rs"
       - "src/lib.rs"
       - "docs/fixtures/home-network-profile-v0.1.json"
+      - "src/hardware_fact.rs"
+      - "docs/schemas/hardware-fact-v0.1.schema.json"
+      - "docs/fixtures/hardware-facts-workstation-v0.1.synthetic.json"
       - "tests/home-network-profile-standalone/**"
       - ".github/workflows/home-network-profile.yml"
   workflow_dispatch:

@@ -304,7 +304,10 @@ impl HardwareFact {
             HardwareFactStatus::Unknown | HardwareFactStatus::Unavailable
             | HardwareFactStatus::PermissionDenied | HardwareFactStatus::Invalid => {
                 if self.value.is_some() { return Err(HardwareFactError::ValueOnUnknownFact); }
-                self.reason_code.ok_or(HardwareFactError::MissingReasonCode)?;
+                let code = self.reason_code.ok_or(HardwareFactError::MissingReasonCode)?;
+                if !reason_matches_status(self.status, code) {
+                    return Err(HardwareFactError::ReasonCodeStatusMismatch);
+                }
                 text("reason", self.reason.as_deref().unwrap_or(""), 2000)?;
             }
         }
@@ -436,6 +439,27 @@ impl HardwareFactsFixture {
     }
 }
 
+fn reason_matches_status(status: HardwareFactStatus, code: HardwareFactReasonCode) -> bool {
+    match status {
+        HardwareFactStatus::Unknown => matches!(code,
+            HardwareFactReasonCode::ProbeNotRun |
+            HardwareFactReasonCode::NotApplicable |
+            HardwareFactReasonCode::ConflictingSources
+        ),
+        HardwareFactStatus::Unavailable => matches!(code,
+            HardwareFactReasonCode::UnsupportedInterface |
+            HardwareFactReasonCode::SourceUnavailable
+        ),
+        HardwareFactStatus::PermissionDenied => code == HardwareFactReasonCode::PermissionDenied,
+        HardwareFactStatus::Invalid => matches!(code,
+            HardwareFactReasonCode::ProbeFailed |
+            HardwareFactReasonCode::ParseError |
+            HardwareFactReasonCode::ConflictingSources
+        ),
+        _ => false,
+    }
+}
+
 fn fact_path(value: &str) -> Result<(), HardwareFactError> {
     let valid = value.len() >= 3 && value.len() <= 256
         && value.bytes().next().is_some_and(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
@@ -482,6 +506,7 @@ pub enum HardwareFactError {
     #[error("unknown fact must not contain a value")] ValueOnUnknownFact,
     #[error("fact requires a reason code")] MissingReasonCode,
     #[error("fact requires a human-readable reason")] MissingReason,
+    #[error("reason code is inconsistent with MSP fact status")] ReasonCodeStatusMismatch,
     #[error("derived fact requires source evidence digests")] MissingDerivationInputs,
     #[error("derived or attested fact requires limitations")] MissingLimitations,
     #[error("measured fact requires a measurement receipt")] MissingMeasurement,
@@ -541,6 +566,16 @@ mod tests {
             "2026-12-17T12:00:00Z").unwrap();
         assert_eq!(f.status, HardwareFactStatus::PermissionDenied);
     }
+    #[test] fn mismatched_reason_code_and_status_is_rejected() {
+        let f = HardwareFact::unavailable(
+            "hardware.storage.nvme.health".into(),
+            HardwareFactReasonCode::PermissionDenied,
+            "permission denied".into(),
+            Some(source()),
+        ).unwrap_err();
+        assert_eq!(f, HardwareFactError::ReasonCodeStatusMismatch);
+    }
+
     #[test] fn failed_probe_is_invalid_not_empty() {
         let f = HardwareFact::from_probe_result::<String>("hardware.cpu.model",
             ProbeResult::Failed { source: source(), reason: "parse failed".into() },
