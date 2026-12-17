@@ -229,3 +229,14 @@ Measured on 16,384-dim vectors (criterion, release mode):
 ## License
 
 MIT
+
+## Home/site network profile (v0.1)
+
+Nixward includes a typed, validation-only site segmentation profile for Management, Trusted, Workstations, Servers, IoT, Guest, Lab and WAN zones. It validates unique VLANs, non-overlapping IPv4/IPv6 prefixes, default-deny inter-zone policy, router/Wi-Fi security baselines, and explicit resolver/DNS/DoT/DoQ/NTP flows.
+
+This is **policy intent, not an enforcement backend**. It does not render or apply nftables/router configuration, change a host, or prove that a target device enforces the policy. It complements the existing workload-level Network Covenant and cgroup/BPF runtime lab rather than replacing them. DNS-over-HTTPS over TCP/443 is not reliably identifiable through an L3/L4 port-only policy, so no DoH-blocking claim is made.
+
+- [Profile and trust boundaries](docs/HOME_SITE_NETWORK_PROFILE_V0_1.md)
+- [Qualification and adversarial benchmark plan](docs/HOME_NETWORK_QUALIFICATION_BENCHMARK_V0_1.md)
+- [Laptop/workstation/server/gateway role profiles](docs/HOME_COMPUTING_ROLE_PROFILES_V0_1.md)
+- [Synthetic profile fixture](docs/fixtures/home-network-profile-v0.1.json)

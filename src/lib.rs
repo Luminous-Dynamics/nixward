@@ -57,6 +57,8 @@ pub mod network_calibration;
 pub mod network_calibration_harness;
 pub mod network_cognition;
 pub mod network_covenant;
+/// Typed site-level segmentation intent; validation only, no network activation.
+pub mod home_network_profile;
 pub mod network_enforcement;
 pub mod network_runtime_lab;
 pub mod network_telemetry;
