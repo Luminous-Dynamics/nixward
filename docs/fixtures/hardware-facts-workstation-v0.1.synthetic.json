@@ -1,0 +1,74 @@
+{
+  "fixture_kind": "synthetic",
+  "asset_role": "workstation",
+  "facts": [
+    {
+      "path": "hardware.role",
+      "status": "observed",
+      "evidence_class": "declared",
+      "value": "workstation",
+      "source": {
+        "interface": "nixward.owner-profile",
+        "version": "0.1.0",
+        "method": "Owner selects a deployment role; this does not assert a hardware model."
+      },
+      "observed_at": "2026-12-17T03:00:00Z",
+      "evidence_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "limitations": ["Role is a declared purpose and is not inferred from product marketing text."]
+    },
+    {
+      "path": "cpu.logical-processor-count",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": 16,
+      "unit": "count",
+      "source": {
+        "interface": "linux.procfs.cpuinfo",
+        "version": "linux-kernel-interface",
+        "method": "Count processor records in /proc/cpuinfo."
+      },
+      "observed_at": "2026-12-17T02:59:58Z",
+      "evidence_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+      "valid_until": "2026-12-18T02:59:58Z"
+    },
+    {
+      "path": "memory.total-bytes",
+      "status": "observed",
+      "evidence_class": "observed",
+      "value": 34359738368,
+      "unit": "bytes",
+      "source": {
+        "interface": "linux.procfs.meminfo",
+        "version": "linux-kernel-interface",
+        "method": "Read MemTotal from /proc/meminfo."
+      },
+      "observed_at": "2026-12-17T02:59:58Z",
+      "evidence_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "valid_until": "2026-12-18T02:59:58Z"
+    },
+    {
+      "path": "memory.ecc-operational-status",
+      "status": "unknown",
+      "reason_code": "probe-not-run",
+      "reason": "EDAC and platform memory-error telemetry have not been probed. SMBIOS declaration alone would not establish operational ECC behavior."
+    },
+    {
+      "path": "storage.nvme-health-log",
+      "status": "unavailable",
+      "reason_code": "unsupported-interface",
+      "reason": "The NVMe health-log collector is not installed in this synthetic fixture; no drive-health conclusion may be inferred."
+    },
+    {
+      "path": "firmware.secure-boot-state",
+      "status": "permission_denied",
+      "reason_code": "permission-denied",
+      "reason": "The firmware-state probe returned a permission error. Secure Boot must remain unknown until a successful read or attestation is collected."
+    },
+    {
+      "path": "thermal.cpu-sustained-load-temperature",
+      "status": "unknown",
+      "reason_code": "not-applicable",
+      "reason": "No sustained workload was run in this fixture; temperature qualification is not applicable to this idle inventory snapshot."
+    }
+  ]
+}
